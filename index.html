@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <script>
+  const CLIENT = {
+    nom:           "Chalet Les Mélèzes",
+    type:          "Chalet de luxe",
+    capacite:      "10 personnes",
+    ville:         "Megève",
+    departement:   "Haute-Savoie",
+    tel:           "06 81 23 45 67",
+    email:         "contact@chalet-melezes-megeve.fr",
+    adresse:       "Route du Jaillet, 74120 Megève",
+    siren:         "123 456 789",
+    slogan:        "Un chalet d'exception, une vue sans fin",
+    description:   "Niché à 1 200 m d'altitude face au massif du Mont Blanc, le Chalet Les Mélèzes vous accueille pour des séjours inoubliables en famille ou entre amis. Entièrement rénové en 2022, il allie le charme authentique du bois savoyard à un confort contemporain : jacuzzi privatif, sauna, cuisine gastronomique équipée et terrasse panoramique.",
+
+    couleurBg:     "#FAF7F2",
+    couleurCard:   "#FFFFFF",
+    couleurAccent: "#6B4F35",
+    couleurDoux:   "#C4A882",
+    couleurTexte:  "#5C4E3A",
+    couleurClair:  "#F2EDE5",
+    couleurBorder: "#E5DDD0",
+
+    prixNuit:      "750",
+    prixWeekend:   "2 200€ / week-end",
+    prixSemaine:   "4 800€ / semaine",
+    minNuits:      2,
+
+    equipements: [
+      { icone: "🛁", label: "Jacuzzi privatif" },
+      { icone: "🔥", label: "Sauna" },
+      { icone: "🏔", label: "Vue Mont Blanc" },
+      { icone: "🍳", label: "Cuisine gastronomique" },
+      { icone: "🪵", label: "Cheminée" },
+      { icone: "🏂", label: "Ski aux pieds (200m)" },
+      { icone: "📶", label: "Wi-Fi fibre" },
+      { icone: "🚗", label: "Parking privé 3 voitures" },
+      { icone: "🏡", label: "Terrasse panoramique" },
+      { icone: "🎮", label: "Salle de jeux" },
+      { icone: "👶", label: "Équipement bébé" },
+      { icone: "🐕", label: "Animaux acceptés" }
+    ],
+
+    pieces: [
+      { nom: "Salon-séjour",               detail: "100 m² avec vue panoramique, cheminée centrale, TV 85\", canapés convertibles" },
+      { nom: "Suite Maîtresse",            detail: "Lit king size 180×200, salle de bain privative, baignoire îlot, vue montagne" },
+      { nom: "Junior Suite",               detail: "Lit queen size 160×200, douche italienne, balcon privatif" },
+      { nom: "Chambre Familiale",          detail: "Lit double 140×190 + lit simple, idéale famille" },
+      { nom: "Chambre Enfants",            detail: "2 lits superposés, déco montagne, jeux" },
+      { nom: "Cuisine équipée",            detail: "Entièrement équipée Miele, cave à vins, plan de travail en granit" }
+    ],
+
+    saisons: [
+      { nom: "Hiver",     periode: "Déc. – Avr.", emoji: "⛷", detail: "325 km de pistes Megève, St-Gervais, Combloux. Ski aux pieds à 200m." },
+      { nom: "Printemps", periode: "Mai – Jun.",  emoji: "🌸", detail: "Randonnées alpines, VTT, activités outdoor — basse saison calme et verdoyante." },
+      { nom: "Été",       periode: "Juil. – Sep.", emoji: "🏔", detail: "Alpinisme, trail, golf, piscines naturelles. Vue Mont Blanc exceptionnelle." },
+      { nom: "Automne",   periode: "Oct. – Nov.", emoji: "🍂", detail: "Couleurs des mélèzes, champignons, bien-être et repos au coin du feu." }
+    ],
+
+    tarifsDetail: [
+      { periode: "Basse saison",      nuit: "750€",    weekend: "1 800€",  semaine: "4 200€" },
+      { periode: "Moyenne saison",    nuit: "900€",    weekend: "2 200€",  semaine: "5 400€" },
+      { periode: "Haute saison",      nuit: "1 200€",  weekend: "3 000€",  semaine: "7 200€" },
+      { periode: "Noël / Nouvel An",  nuit: "—",       weekend: "—",       semaine: "Sur devis" }
+    ],
+
+    inclus: [
+      "Linge de maison (draps, serviettes, peignoirs)",
+      "Ménage fin de séjour",
+      "Accueil sur place",
+      "Panier de bienvenue produits locaux",
+      "Forfait chauffage et eau"
+    ],
+
+    avis: [
+      { auteur: "Famille Bertrand", note: 5, periode: "Noël 2024",    texte: "Un chalet de rêve pour nos vacances de Noël. La vue sur le Mont Blanc au lever du soleil était à couper le souffle. Le jacuzzi et le sauna après le ski, inégalables. Nous reviendrons sans hésiter." },
+      { auteur: "Sarah & Lucas",    note: 5, periode: "Été 2024",     texte: "Week-end romantique parfait. Le chalet est immense et décoré avec un goût impeccable. La cuisine entièrement équipée nous a permis de cuisiner sereinement. Accueil très chaleureux." },
+      { auteur: "Groupe — 8 pers.", note: 5, periode: "Février 2024", texte: "Séjour ski entre amis, chalet idéalement situé. Très grand, très bien équipé, parfaitement propre. La terrasse avec vue sur les Alpes est un vrai plus. Fortement recommandé." }
+    ],
+
+    reseaux: {
+      instagram: "#",
+      airbnb:    "#",
+      abritel:   "#"
+    }
+  };
+  </script>
+
+  <style>
+    :root{
+      --bg:     #FAF7F2;
+      --card:   #FFFFFF;
+      --accent: #6B4F35;
+      --doux:   #C4A882;
+      --texte:  #5C4E3A;
+      --clair:  #F2EDE5;
+      --border: #E5DDD0;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Figtree',sans-serif;background:var(--bg);color:var(--texte);overflow-x:hidden}
+
+    /* ── NAV ── */
+    nav{
+      position:fixed;top:0;left:0;right:0;z-index:100;
+      height:70px;padding:0 48px;
+      display:flex;align-items:center;justify-content:space-between;
+      background:rgba(250,247,242,.96);border-bottom:1px solid transparent;
+      backdrop-filter:blur(14px);transition:border-color .3s,box-shadow .3s;
+    }
+    nav.scrolled{border-color:var(--border);box-shadow:0 2px 24px rgba(107,79,53,.06)}
+    .nav-logo{display:flex;flex-direction:column;line-height:1}
+    .nav-logo-nom{font-family:'Fraunces',serif;font-size:1.1rem;font-weight:400;color:#2C1F0E}
+    .nav-logo-type{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--doux);margin-top:3px;font-weight:500}
+    .nav-links{display:flex;gap:28px;list-style:none}
+    .nav-links a{font-size:.75rem;color:var(--texte);text-decoration:none;font-weight:400;transition:color .2s}
+    .nav-links a:hover{color:var(--accent)}
+    .nav-resa{
+      font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+      background:var(--accent);color:#fff;border:none;
+      padding:10px 22px;cursor:pointer;font-family:'Figtree',sans-serif;
+      font-weight:500;transition:opacity .2s;
+    }
+    .nav-resa:hover{opacity:.85}
+    .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+    .burger span{display:block;width:22px;height:1.5px;background:var(--accent);transition:all .3s}
+    .mobile-menu{display:none}
+    @media(max-width:860px){
+      .nav-links,.nav-resa{display:none}
+      .burger{display:flex}
+      .mobile-menu{
+        position:fixed;inset:0;z-index:90;background:var(--bg);
+        flex-direction:column;align-items:center;justify-content:center;gap:32px;
+      }
+      .mobile-menu.open{display:flex}
+      .mobile-menu a{font-family:'Fraunces',serif;font-size:2rem;font-weight:300;color:#2C1F0E;text-decoration:none;transition:color .2s}
+      .mobile-menu a:hover{color:var(--accent)}
+      .mobile-menu .m-resa{
+        background:var(--accent);color:#fff;border:none;
+        font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;
+        padding:13px 32px;cursor:pointer;font-family:'Figtree',sans-serif;font-weight:500;margin-top:8px;
+      }
+    }
+
+    /* ── HERO ── */
+    .hero{
+      min-height:100vh;display:grid;grid-template-columns:1fr 1fr;
+      position:relative;overflow:hidden;
+    }
+    .hero-left{
+      display:flex;flex-direction:column;justify-content:flex-end;
+      padding:140px 64px 80px 48px;
+      background:var(--bg);position:relative;z-index:2;
+    }
+    .hero-left::before{
+      content:'';position:absolute;inset:0;pointer-events:none;
+      background:repeating-linear-gradient(-45deg,transparent,transparent 40px,rgba(107,79,53,.012) 40px,rgba(107,79,53,.012) 41px);
+    }
+    .hero-right{position:relative;background:var(--clair);overflow:hidden;min-height:400px}
+    .hero-right-bg{
+      position:absolute;inset:0;
+      background:linear-gradient(135deg,#E8D5B0 0%,#C4A882 45%,#8B6B4A 100%);
+    }
+    .hero-right svg{position:absolute;bottom:0;left:0;right:0;width:100%;opacity:.12}
+    .hero-photo-hint{
+      position:absolute;inset:0;display:flex;flex-direction:column;
+      align-items:center;justify-content:center;z-index:2;
+    }
+    .hint-text{font-family:'Fraunces',serif;font-size:1.1rem;font-style:italic;font-weight:300;color:rgba(44,31,14,.45)}
+    .hint-sub{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(44,31,14,.3);margin-top:8px;font-weight:500}
+    .hero-badge-prix{
+      position:absolute;bottom:40px;left:-28px;z-index:3;
+      background:var(--accent);color:#fff;padding:18px 28px;
+      box-shadow:0 12px 40px rgba(107,79,53,.3);
+    }
+    .badge-from{font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-bottom:4px}
+    .badge-val{font-family:'Fraunces',serif;font-size:1.6rem;font-weight:400}
+    .badge-unit{font-size:.7rem;opacity:.75}
+
+    .hero-eyebrow{
+      font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;
+      color:var(--doux);margin-bottom:20px;font-weight:500;
+      display:flex;align-items:center;gap:10px;
+    }
+    .hero-eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--doux)}
+    .hero-title{
+      font-family:'Fraunces',serif;
+      font-size:clamp(2.8rem,5vw,4.5rem);
+      font-weight:300;color:#2C1F0E;line-height:1.02;margin-bottom:10px;
+    }
+    .hero-title em{font-style:italic;color:var(--accent)}
+    .hero-cap{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--doux);margin-bottom:20px;font-weight:500}
+    .hero-desc{font-size:.88rem;line-height:1.85;color:var(--texte);font-weight:300;margin-bottom:36px;max-width:420px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:48px}
+    .btn-primary{
+      font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;
+      background:var(--accent);color:#fff;border:none;
+      padding:15px 32px;cursor:pointer;font-family:'Figtree',sans-serif;
+      font-weight:500;transition:opacity .2s,transform .2s;
+    }
+    .btn-primary:hover{opacity:.85;transform:translateY(-1px)}
+    .btn-outline{
+      font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;
+      background:none;color:var(--accent);border:1.5px solid var(--accent);
+      padding:14px 28px;cursor:pointer;font-family:'Figtree',sans-serif;
+      font-weight:500;transition:all .2s;text-decoration:none;display:inline-flex;align-items:center;
+    }
+    .btn-outline:hover{background:var(--accent);color:#fff}
+    .hero-atouts{display:flex;gap:32px;padding-top:28px;border-top:1px solid var(--border)}
+    .atout{display:flex;flex-direction:column}
+    .atout-val{font-family:'Fraunces',serif;font-size:1.6rem;color:#2C1F0E;font-weight:400;line-height:1}
+    .atout-val em{font-style:italic;color:var(--accent)}
+    .atout-lbl{font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--texte);opacity:.55;margin-top:3px;font-weight:500}
+
+    @media(max-width:860px){
+      .hero{grid-template-columns:1fr;min-height:auto}
+      .hero-right{height:260px}
+      .hero-left{padding:90px 24px 48px}
+      .hero-badge-prix{bottom:20px;left:16px}
+    }
+
+    /* ── LAYOUT ── */
+    .container{max-width:1100px;margin:0 auto;padding:0 48px}
+    .s-eye{
+      font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;
+      color:var(--doux);font-weight:500;margin-bottom:10px;
+      display:flex;align-items:center;gap:10px;
+    }
+    .s-eye::before{content:'';display:block;width:24px;height:1px;background:var(--doux)}
+    .s-title{
+      font-family:'Fraunces',serif;font-size:clamp(2rem,3.5vw,3rem);
+      font-weight:300;color:#2C1F0E;line-height:1.08;
+    }
+    .s-title em{font-style:italic;color:var(--accent)}
+
+    /* ── ÉQUIPEMENTS ── */
+    #equipements{padding:100px 0;background:var(--card)}
+    .equip-header{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
+    .equip-intro{font-size:.87rem;line-height:1.85;color:var(--texte);font-weight:300}
+    .equip-grid{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:2px;
+      background:var(--border);border:1px solid var(--border);
+    }
+    .equip-item{
+      background:var(--card);padding:24px 18px;
+      display:flex;flex-direction:column;align-items:center;gap:10px;
+      text-align:center;transition:background .2s;
+    }
+    .equip-item:hover{background:var(--clair)}
+    .equip-icone{font-size:1.6rem}
+    .equip-label{font-size:.72rem;font-weight:400;color:var(--texte);line-height:1.3}
+    @media(max-width:768px){.equip-header{grid-template-columns:1fr}.equip-grid{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:480px){.equip-grid{grid-template-columns:repeat(2,1fr)}}
+
+    /* ── PIÈCES ── */
+    #pieces{padding:100px 0}
+    .pieces-header{margin-bottom:48px}
+    .pieces-list{border:1px solid var(--border);background:var(--border);display:flex;flex-direction:column;gap:2px}
+    .piece-item{
+      background:var(--card);padding:22px 32px;
+      display:grid;grid-template-columns:220px 1fr;gap:24px;
+      align-items:start;transition:background .2s;
+    }
+    .piece-item:hover{background:var(--clair)}
+    .piece-nom{font-family:'Fraunces',serif;font-size:1.05rem;font-weight:400;color:#2C1F0E;line-height:1.3}
+    .piece-detail{font-size:.8rem;line-height:1.7;color:var(--texte);font-weight:300}
+    @media(max-width:600px){.piece-item{grid-template-columns:1fr;gap:6px}}
+
+    /* ── SAISONS ── */
+    #saisons{padding:100px 0;background:linear-gradient(135deg,#2C1F0E 0%,#4A3020 100%)}
+    .saisons-header{margin-bottom:56px}
+    .saisons-header .s-eye,.saisons-header .s-eye::before{color:var(--doux);background:var(--doux)}
+    .saisons-header .s-title{color:#FAF7F2}
+    .saisons-header .s-title em{color:var(--doux)}
+    .saisons-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:rgba(255,255,255,.06)}
+    .saison-card{
+      background:rgba(255,255,255,.03);padding:36px 24px;
+      border-top:2px solid transparent;transition:border-color .3s,background .25s;
+    }
+    .saison-card:hover{background:rgba(255,255,255,.07);border-top-color:var(--doux)}
+    .saison-emoji{font-size:2rem;display:block;margin-bottom:14px}
+    .saison-periode{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--doux);margin-bottom:8px;font-weight:500}
+    .saison-nom{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:300;color:#FAF7F2;margin-bottom:12px}
+    .saison-detail{font-size:.78rem;line-height:1.7;color:rgba(250,247,242,.5);font-weight:300}
+    @media(max-width:768px){.saisons-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:480px){.saisons-grid{grid-template-columns:1fr}}
+
+    /* ── TARIFS ── */
+    #tarifs{padding:100px 0;background:var(--card)}
+    .tarifs-header{margin-bottom:56px}
+    .tarifs-layout{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+    .tarifs-table{border:1px solid var(--border)}
+    .tarifs-row{
+      display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:12px;
+      padding:16px 20px;border-bottom:1px solid var(--border);transition:background .15s;
+    }
+    .tarifs-row:last-child{border-bottom:none}
+    .tarifs-row:hover{background:var(--clair)}
+    .tarifs-row.head{
+      background:var(--clair);font-size:.58rem;letter-spacing:.12em;
+      text-transform:uppercase;color:var(--texte);opacity:.65;font-weight:500;
+    }
+    .tarifs-row.head:hover{background:var(--clair)}
+    .row-periode{font-size:.83rem;color:#2C1F0E;font-weight:400}
+    .row-val{font-family:'Fraunces',serif;font-size:.95rem;color:var(--accent);font-weight:400}
+    .inclus-card{background:var(--clair);border:1px solid var(--border);padding:32px}
+    .inclus-title{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:300;color:#2C1F0E;margin-bottom:20px}
+    .inclus-list{display:flex;flex-direction:column;gap:10px}
+    .inclus-item{display:flex;gap:12px;align-items:flex-start;font-size:.8rem;line-height:1.5;color:var(--texte);font-weight:300}
+    .inclus-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:5px}
+    .platforms-title{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--doux);margin:20px 0 10px;font-weight:500}
+    .platforms{display:flex;gap:8px;flex-wrap:wrap}
+    .plat-btn{font-size:.65rem;letter-spacing:.08em;border:1.5px solid var(--border);color:var(--texte);padding:7px 14px;text-decoration:none;transition:all .2s;font-weight:400}
+    .plat-btn:hover{border-color:var(--accent);color:var(--accent)}
+    @media(max-width:768px){
+      .tarifs-layout{grid-template-columns:1fr}
+      .tarifs-row{grid-template-columns:1fr 1fr;gap:8px}
+      .tarifs-row.head{display:none}
+    }
+
+    /* ── RÉSERVATION ── */
+    #reservation{padding:100px 0}
+    .resa-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+    .resa-desc{font-size:.87rem;line-height:1.85;color:var(--texte);font-weight:300;margin:18px 0 28px}
+    .resa-contacts{display:flex;flex-direction:column;gap:12px}
+    .resa-contact{
+      display:flex;gap:14px;align-items:center;
+      padding:16px 20px;background:var(--card);border:1px solid var(--border);transition:border-color .2s;
+    }
+    .resa-contact:hover{border-color:var(--accent)}
+    .resa-contact-icon{font-size:1.2rem;flex-shrink:0}
+    .rc-label{font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--doux);font-weight:500;margin-bottom:2px}
+    .rc-val{font-size:.85rem;color:#2C1F0E}
+    .rc-val a{color:var(--accent);text-decoration:none}
+    .rc-val a:hover{text-decoration:underline}
+    .resa-form{background:var(--card);border:1px solid var(--border);padding:40px}
+    .resa-form-title{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:300;color:#2C1F0E;margin-bottom:28px}
+    .form-group{margin-bottom:14px}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+    .form-label{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--doux);display:block;margin-bottom:6px;font-weight:500}
+    .form-control{
+      width:100%;background:var(--bg);border:1.5px solid var(--border);
+      color:#2C1F0E;font-family:'Figtree',sans-serif;font-size:.82rem;
+      padding:11px 14px;transition:border-color .2s;
+    }
+    .form-control:focus{outline:none;border-color:var(--accent)}
+    .form-control::placeholder{color:rgba(92,78,58,.3)}
+    select.form-control option{background:var(--card)}
+    .form-submit{
+      width:100%;background:var(--accent);color:#fff;border:none;
+      font-family:'Figtree',sans-serif;font-size:.78rem;font-weight:500;
+      letter-spacing:.1em;text-transform:uppercase;
+      padding:16px;cursor:pointer;margin-top:6px;transition:opacity .2s,transform .2s;
+    }
+    .form-submit:hover{opacity:.85;transform:translateY(-1px)}
+    .form-note{font-size:.7rem;color:var(--texte);text-align:center;margin-top:10px;font-style:italic}
+    @media(max-width:768px){.resa-layout{grid-template-columns:1fr;gap:48px}.form-row{grid-template-columns:1fr}}
+
+    /* ── AVIS ── */
+    #avis{padding:100px 0;background:linear-gradient(135deg,#2C1F0E 0%,#4A3020 100%)}
+    .avis-header{margin-bottom:56px}
+    .avis-header .s-eye,.avis-header .s-eye::before{color:var(--doux);background:var(--doux)}
+    .avis-header .s-title{color:#FAF7F2}
+    .avis-header .s-title em{color:var(--doux)}
+    .avis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(255,255,255,.06)}
+    .avis-card{background:rgba(255,255,255,.04);padding:36px 28px}
+    .avis-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+    .avis-stars{color:var(--doux);font-size:.85rem;letter-spacing:2px}
+    .avis-periode{font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(250,247,242,.3);font-weight:500}
+    .avis-texte{font-family:'Fraunces',serif;font-size:.95rem;font-style:italic;font-weight:300;color:#FAF7F2;line-height:1.75;margin-bottom:18px}
+    .avis-auteur{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--doux);font-weight:500}
+    @media(max-width:768px){.avis-grid{grid-template-columns:1fr}}
+
+    /* ── FOOTER ── */
+    footer{padding:40px 48px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+    .footer-brand{font-family:'Fraunces',serif;font-size:1rem;font-weight:300;color:#2C1F0E}
+    .footer-brand small{display:block;font-family:'Figtree',sans-serif;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--doux);margin-top:3px}
+    .footer-meta{font-size:.68rem;color:rgba(92,78,58,.45);text-align:right;line-height:1.8}
+
+    /* ── CTA FLOTTANT ── */
+    .cta-float{
+      position:fixed;bottom:24px;right:24px;z-index:80;
+      display:flex;flex-direction:column;gap:8px;align-items:flex-end;
+      opacity:0;transform:translateY(10px);transition:all .4s;pointer-events:none;
+    }
+    .cta-float.visible{opacity:1;transform:translateY(0);pointer-events:all}
+    .cta-resa,.cta-tel{
+      display:flex;align-items:center;gap:9px;
+      font-family:'Figtree',sans-serif;font-size:.72rem;letter-spacing:.08em;
+      text-transform:uppercase;font-weight:500;padding:12px 20px;text-decoration:none;
+      box-shadow:0 4px 20px rgba(107,79,53,.15);transition:transform .2s,opacity .2s;
+    }
+    .cta-resa{background:var(--accent);color:#fff}
+    .cta-tel{background:var(--card);border:1.5px solid var(--border);color:var(--accent)}
+    .cta-resa:hover,.cta-tel:hover{transform:translateY(-2px);opacity:.9}
+
+    /* ── REVEAL ── */
+    .reveal{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    @media(max-width:480px){.container{padding:0 20px}nav{padding:0 20px}footer{padding:28px 20px}}
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="nav-logo">
+    <div class="nav-logo-nom" id="nav-nom">Chalet Les Mélèzes</div>
+    <div class="nav-logo-type" id="nav-type">Chalet de luxe · Megève</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#equipements">Équipements</a></li>
+    <li><a href="#saisons">Séjours</a></li>
+    <li><a href="#tarifs">Tarifs</a></li>
+    <li><a href="#avis">Avis</a></li>
+  </ul>
+  <button class="nav-resa" onclick="document.getElementById('reservation').scrollIntoView({behavior:'smooth'})">Réserver</button>
+  <button class="burger" id="burger"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#equipements" class="mob-link">Équipements</a>
+  <a href="#saisons" class="mob-link">Séjours</a>
+  <a href="#tarifs" class="mob-link">Tarifs</a>
+  <a href="#avis" class="mob-link">Avis</a>
+  <button class="m-resa" onclick="document.getElementById('reservation').scrollIntoView({behavior:'smooth'});document.getElementById('mobile-menu').classList.remove('open')">Vérifier les disponibilités</button>
+</div>
+
+<section class="hero" id="accueil">
+  <div class="hero-left">
+    <div class="hero-eyebrow" id="hero-eyebrow">Chalet de luxe · Megève</div>
+    <h1 class="hero-title" id="hero-title">Chalet<br/><em>Les Mélèzes</em></h1>
+    <div class="hero-cap" id="hero-cap">10 personnes · Megève, Haute-Savoie</div>
+    <p class="hero-desc" id="hero-desc">Description.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('reservation').scrollIntoView({behavior:'smooth'})">Vérifier les disponibilités</button>
+      <a href="#equipements" class="btn-outline">Découvrir le chalet</a>
+    </div>
+    <div class="hero-atouts" id="hero-atouts"></div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-bg"></div>
+    <svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice">
+      <path d="M0,300 L100,180 L180,220 L280,80 L380,160 L460,20 L560,140 L660,60 L760,180 L800,140 L800,300 Z" fill="#2C1F0E"/>
+      <path d="M0,300 L140,200 L240,240 L340,120 L440,200 L540,60 L640,160 L740,100 L800,200 L800,300 Z" fill="#2C1F0E" opacity=".45"/>
+    </svg>
+    <div class="hero-photo-hint">
+      <div class="hint-text">Photos bientôt disponibles</div>
+      <div class="hint-sub">Vue Mont Blanc · Chalet & intérieurs</div>
+    </div>
+    <div class="hero-badge-prix">
+      <div class="badge-from">À partir de</div>
+      <div class="badge-val" id="badge-prix">750€</div>
+      <div class="badge-unit">/ nuit</div>
+    </div>
+  </div>
+</section>
+
+<section id="equipements">
+  <div class="container">
+    <div class="equip-header reveal">
+      <div><div class="s-eye">Le chalet</div><h2 class="s-title">Confort &<br/><em>équipements</em></h2></div>
+      <p class="equip-intro" id="equip-intro">—</p>
+    </div>
+    <div class="equip-grid" id="equip-grid"></div>
+  </div>
+</section>
+
+<section id="pieces">
+  <div class="container">
+    <div class="pieces-header reveal">
+      <div class="s-eye">Intérieur</div>
+      <h2 class="s-title">Les <em>espaces</em></h2>
+    </div>
+    <div class="pieces-list" id="pieces-list"></div>
+  </div>
+</section>
+
+<section id="saisons">
+  <div class="container">
+    <div class="saisons-header reveal">
+      <div class="s-eye">Quand venir ?</div>
+      <h2 class="s-title">Quatre saisons,<br/><em>mille raisons</em></h2>
+    </div>
+    <div class="saisons-grid" id="saisons-grid"></div>
+  </div>
+</section>
+
+<section id="tarifs">
+  <div class="container">
+    <div class="tarifs-header reveal">
+      <div class="s-eye">Tarifs</div>
+      <h2 class="s-title">Nos <em>formules</em></h2>
+    </div>
+    <div class="tarifs-layout">
+      <div class="reveal">
+        <div class="tarifs-table">
+          <div class="tarifs-row head"><span>Période</span><span>Nuit</span><span>Week-end</span><span>Semaine</span></div>
+          <div id="tarifs-rows"></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="inclus-card">
+          <div class="inclus-title">Inclus dans le séjour</div>
+          <div class="inclus-list" id="inclus-list"></div>
+          <div class="platforms-title">Réserver via</div>
+          <div class="platforms" id="platforms"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reservation">
+  <div class="container">
+    <div class="resa-layout">
+      <div class="reveal">
+        <div class="s-eye">Contact</div>
+        <h2 class="s-title">Réserver<br/><em>votre séjour</em></h2>
+        <p class="resa-desc">Envoyez une demande avec vos dates et nous vous répondons sous 24h pour confirmer la disponibilité et les modalités.</p>
+        <div class="resa-contacts">
+          <div class="resa-contact"><span class="resa-contact-icon">📞</span><div><div class="rc-label">Téléphone</div><div class="rc-val"><a id="ct-tel" href="#">—</a></div></div></div>
+          <div class="resa-contact"><span class="resa-contact-icon">✉️</span><div><div class="rc-label">Email</div><div class="rc-val"><a id="ct-email" href="#">—</a></div></div></div>
+          <div class="resa-contact"><span class="resa-contact-icon">📍</span><div><div class="rc-label">Adresse</div><div class="rc-val" id="ct-adresse">—</div></div></div>
+        </div>
+      </div>
+      <div class="reveal">
+        <form class="resa-form" onsubmit="handleResa(event)">
+          <div class="resa-form-title">Demande de réservation</div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Prénom & Nom</label><input type="text" class="form-control" placeholder="Jean Dupont" required/></div>
+            <div class="form-group"><label class="form-label">Téléphone</label><input type="tel" class="form-control" placeholder="06 12 34 56 78" required/></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Arrivée</label><input type="date" class="form-control" required/></div>
+            <div class="form-group"><label class="form-label">Départ</label><input type="date" class="form-control" required/></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Voyageurs</label>
+              <select class="form-control">
+                <option>2 personnes</option><option>3–4 personnes</option><option>5–6 personnes</option><option>7–8 personnes</option><option>9–10 personnes</option>
+              </select>
+            </div>
+            <div class="form-group"><label class="form-label">Email</label><input type="email" class="form-control" placeholder="vous@email.fr"/></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message (occasion, demandes particulières…)</label>
+            <textarea class="form-control" rows="3" placeholder="Anniversaire, questions, demandes spéciales…" style="resize:vertical"></textarea>
+          </div>
+          <button type="submit" class="form-submit">Envoyer la demande</button>
+          <p class="form-note">Réponse sous 24h · Durée min. <span id="min-nuits">2</span> nuits</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="avis">
+  <div class="container">
+    <div class="avis-header reveal">
+      <div class="s-eye">Témoignages</div>
+      <h2 class="s-title">Ils ont<br/><em>séjourné ici</em></h2>
+    </div>
+    <div class="avis-grid" id="avis-grid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand"><span id="footer-nom">—</span><small id="footer-type">—</small></div>
+  <div class="footer-meta" id="footer-meta">—</div>
+</footer>
+
+<div class="cta-float" id="cta-float">
+  <a class="cta-resa" href="#reservation" onclick="document.getElementById('reservation').scrollIntoView({behavior:'smooth'});return false">🏔 Réserver</a>
+  <a class="cta-tel" id="cta-tel" href="#">📞 Appeler</a>
+</div>
+
+<script>
+(function(){
+  const r = document.documentElement.style;
+  r.setProperty('--bg',     CLIENT.couleurBg);
+  r.setProperty('--card',   CLIENT.couleurCard);
+  r.setProperty('--accent', CLIENT.couleurAccent);
+  r.setProperty('--doux',   CLIENT.couleurDoux);
+  r.setProperty('--texte',  CLIENT.couleurTexte);
+  r.setProperty('--clair',  CLIENT.couleurClair);
+  r.setProperty('--border', CLIENT.couleurBorder);
+
+  document.title = `${CLIENT.nom} — ${CLIENT.type} à ${CLIENT.ville}`;
+  const meta = document.createElement('meta');
+  meta.name='description';
+  meta.content=`${CLIENT.nom}, ${CLIENT.type} à ${CLIENT.ville}. ${CLIENT.slogan}. À partir de ${CLIENT.prixNuit}€/nuit. Tél : ${CLIENT.tel}.`;
+  document.head.appendChild(meta);
+
+  document.getElementById('nav-nom').textContent  = CLIENT.nom;
+  document.getElementById('nav-type').textContent = `${CLIENT.type} · ${CLIENT.ville}`;
+
+  // Hero
+  document.getElementById('hero-eyebrow').textContent = `${CLIENT.type} · ${CLIENT.ville}`;
+  const parts = CLIENT.nom.split(' ');
+  document.getElementById('hero-title').innerHTML = parts.length > 1 ? `${parts[0]}<br/><em>${parts.slice(1).join(' ')}</em>` : `<em>${CLIENT.nom}</em>`;
+  document.getElementById('hero-cap').textContent = `${CLIENT.capacite} · ${CLIENT.ville}, ${CLIENT.departement}`;
+  document.getElementById('hero-desc').textContent = CLIENT.description;
+  document.getElementById('badge-prix').textContent = `${CLIENT.prixNuit}€`;
+
+  // Atouts
+  const ha = document.getElementById('hero-atouts');
+  [{val:CLIENT.capacite,lbl:'Capacité'},{val:`${CLIENT.minNuits}+ nuits`,lbl:'Durée min.'},{val:'★ 5.0',lbl:'Note clients'}].forEach((a,i)=>{
+    if(i>0){const s=document.createElement('div');s.style.cssText='width:1px;background:var(--border);align-self:stretch';ha.appendChild(s)}
+    const d=document.createElement('div');d.className='atout';
+    d.innerHTML=`<div class="atout-val">${a.val.includes('★')?'<em>★</em> 5.0':a.val}</div><div class="atout-lbl">${a.lbl}</div>`;
+    ha.appendChild(d);
+  });
+
+  // Équipements
+  document.getElementById('equip-intro').textContent = CLIENT.description;
+  const eg = document.getElementById('equip-grid');
+  CLIENT.equipements.forEach(e=>{
+    const d=document.createElement('div');d.className='equip-item';
+    d.innerHTML=`<div class="equip-icone">${e.icone}</div><div class="equip-label">${e.label}</div>`;
+    eg.appendChild(d);
+  });
+
+  // Pièces
+  const pl=document.getElementById('pieces-list');
+  CLIENT.pieces.forEach(p=>{
+    const d=document.createElement('div');d.className='piece-item';
+    d.innerHTML=`<div class="piece-nom">${p.nom}</div><div class="piece-detail">${p.detail}</div>`;
+    pl.appendChild(d);
+  });
+
+  // Saisons
+  const sg=document.getElementById('saisons-grid');
+  CLIENT.saisons.forEach(s=>{
+    const d=document.createElement('div');d.className='saison-card';
+    d.innerHTML=`<span class="saison-emoji">${s.emoji}</span><div class="saison-periode">${s.periode}</div><div class="saison-nom">${s.nom}</div><div class="saison-detail">${s.detail}</div>`;
+    sg.appendChild(d);
+  });
+
+  // Tarifs
+  const tr=document.getElementById('tarifs-rows');
+  CLIENT.tarifsDetail.forEach(t=>{
+    const d=document.createElement('div');d.className='tarifs-row';
+    d.innerHTML=`<span class="row-periode">${t.periode}</span><span class="row-val">${t.nuit}</span><span class="row-val">${t.weekend}</span><span class="row-val">${t.semaine}</span>`;
+    tr.appendChild(d);
+  });
+
+  // Inclus
+  const il=document.getElementById('inclus-list');
+  CLIENT.inclus.forEach(item=>{
+    const d=document.createElement('div');d.className='inclus-item';
+    d.innerHTML=`<div class="inclus-dot"></div><span>${item}</span>`;
+    il.appendChild(d);
+  });
+
+  // Plateformes
+  const pp=document.getElementById('platforms');
+  if(CLIENT.reseaux.airbnb&&CLIENT.reseaux.airbnb!='#') pp.innerHTML+=`<a href="${CLIENT.reseaux.airbnb}" target="_blank" class="plat-btn">Airbnb</a>`;
+  if(CLIENT.reseaux.abritel&&CLIENT.reseaux.abritel!='#') pp.innerHTML+=`<a href="${CLIENT.reseaux.abritel}" target="_blank" class="plat-btn">Abritel</a>`;
+  pp.innerHTML+=`<a href="#reservation" class="plat-btn" onclick="document.getElementById('reservation').scrollIntoView({behavior:'smooth'});return false">Contact direct</a>`;
+
+  // Contact
+  const ctTel=document.getElementById('ct-tel'); ctTel.href=`tel:${CLIENT.tel.replace(/\s/g,'')}`;ctTel.textContent=CLIENT.tel;
+  const ctEmail=document.getElementById('ct-email');ctEmail.href=`mailto:${CLIENT.email}`;ctEmail.textContent=CLIENT.email;
+  document.getElementById('ct-adresse').textContent=CLIENT.adresse;
+  document.getElementById('min-nuits').textContent=CLIENT.minNuits;
+
+  // Avis
+  const ag=document.getElementById('avis-grid');
+  CLIENT.avis.forEach(a=>{
+    const d=document.createElement('div');d.className='avis-card';
+    d.innerHTML=`<div class="avis-top"><div class="avis-stars">${'★'.repeat(a.note)}</div><div class="avis-periode">${a.periode||''}</div></div><p class="avis-texte">« ${a.texte} »</p><div class="avis-auteur">— ${a.auteur}</div>`;
+    ag.appendChild(d);
+  });
+
+  // Footer
+  document.getElementById('footer-nom').textContent = CLIENT.nom;
+  document.getElementById('footer-type').textContent = `${CLIENT.type} · ${CLIENT.ville}`;
+  document.getElementById('footer-meta').innerHTML = `${CLIENT.adresse} · SIREN ${CLIENT.siren} · © ${new Date().getFullYear()}`;
+
+  // CTA
+  const ct=document.getElementById('cta-tel');ct.href=`tel:${CLIENT.tel.replace(/\s/g,'')}`;ct.innerHTML=`📞 ${CLIENT.tel}`;
+})();
+
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50);
+  document.getElementById('cta-float').classList.toggle('visible',window.scrollY>350);
+});
+
+const burger=document.getElementById('burger'),mm=document.getElementById('mobile-menu');
+burger.addEventListener('click',()=>{const o=mm.classList.toggle('open');burger.classList.toggle('open',o)});
+document.querySelectorAll('.mob-link').forEach(a=>a.addEventListener('click',()=>{mm.classList.remove('open');burger.classList.remove('open')}));
+
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+function handleResa(e){
+  e.preventDefault();
+  const btn=e.target.querySelector('.form-submit');
+  btn.textContent='✓ Demande envoyée';btn.style.background='#22C55E';btn.disabled=true;
+  setTimeout(()=>{btn.textContent='Envoyer la demande';btn.style.background='';btn.disabled=false;e.target.reset()},4000);
+}
+</script>
+</body>
+</html>
